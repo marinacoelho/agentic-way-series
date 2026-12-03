@@ -8,8 +8,9 @@ Companion repository for **The Agentic Way** video series on the [Firebase YouTu
 
 | Episode | Topic | Status | Video |
 | :--- | :--- | :--- | :--- |
-| 1 | Gearing Up Your Coding Agent (Skills, Rules & Tooling) | Published | [Firebase on YouTube](https://www.youtube.com/@Firebase) |
-| 2 | Firebase AI Logic (Gemini Idiom Translation + App Check) | Published | [Firebase on YouTube](https://www.youtube.com/@Firebase) |
+| Intro | Introducing the Agentic Firebase series | Published | [Watch on YouTube](https://www.youtube.com/watch?v=86TFYugNtIg) |
+| 1 | Gear up your coding agent (Skills, Rules & Tooling) | Published | [Watch on YouTube](https://www.youtube.com/watch?v=VlIjkezWse4) |
+| 2 | Get started with Firebase AI Logic - the Agentic way! | Published | [Watch on YouTube](https://www.youtube.com/watch?v=9KsNVP1slAQ) |
 | 3 | Firebase Authentication (Agentic Setup) | In Progress | TBD |
 | 4 | Cloud Firestore (Syncing Idioms on iOS) | Upcoming | TBD |
 
@@ -21,6 +22,8 @@ Companion repository for **The Agentic Way** video series on the [Firebase YouTu
 - [`apple/`](apple/) - Swift 6 & SwiftUI iOS 27 app (Xcode 27 JSON project + Liquid Glass UI)
 
 ## Getting Started
+
+To create the same app agentically, watch our [YouTube series](https://www.youtube.com/@Firebase). If you want to run this repository locally:
 
 ### Android
 1. Open [`android/`](android/) in Android Studio.
