@@ -1,6 +1,6 @@
 # Idiom Bridge - Firebase: The Agentic Way
 
-Companion repository for **The Agentic Way** video series on the [Firebase YouTube channel](https://www.youtube.com/@Firebase), where we build **Idiom Bridge** (a cross-platform app for translating cultural idioms across British English, Brazilian Portuguese, Chilean Spanish, and German) using AI coding agents and Firebase.
+Companion repository for **The Agentic Way** video series on the [Firebase YouTube playlist](https://www.youtube.com/playlist?list=PLY_t96Ow9HvQ), where we build **Idiom Bridge** (a cross-platform app for translating cultural idioms across British English, Brazilian Portuguese, Chilean Spanish, and German) using AI coding agents and Firebase.
 
 ![Idiom Bridge Android and iOS Showcase](docs/images/idiom-bridge-showcase.png)
 
@@ -23,7 +23,7 @@ Companion repository for **The Agentic Way** video series on the [Firebase YouTu
 
 ## Getting Started
 
-To create the same app agentically, watch our [YouTube series](https://www.youtube.com/@Firebase). If you want to run this repository locally:
+To create the same app agentically, watch our [YouTube series](https://www.youtube.com/playlist?list=PLY_t96Ow9HvQ). If you want to run this repository locally:
 
 ### Android
 1. Open [`android/`](android/) in Android Studio.
