@@ -1,5 +1,6 @@
 package com.google.firebase.example.agenticway.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +30,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,18 +44,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.google.firebase.example.agenticway.R
+import com.google.firebase.example.agenticway.auth.AuthenticatedUser
 import com.google.firebase.example.agenticway.ui.theme.BrazilianBadgeBackground
 import com.google.firebase.example.agenticway.ui.theme.BrazilianBadgeText
 import com.google.firebase.example.agenticway.ui.theme.BritishBadgeBackground
 import com.google.firebase.example.agenticway.ui.theme.BritishBadgeText
+import com.google.firebase.example.agenticway.ui.theme.ButtonOutlineBorder
 import com.google.firebase.example.agenticway.ui.theme.EmptyStateCircleBackground
 import com.google.firebase.example.agenticway.ui.theme.EmptyStateIconTint
 import com.google.firebase.example.agenticway.ui.theme.HeaderIconBackground
@@ -71,6 +78,8 @@ import com.google.firebase.example.agenticway.viewmodel.IdiomLanguage
 @Composable
 fun IdiomBridgeScreen(
     viewModel: IdiomBridgeViewModel,
+    user: AuthenticatedUser,
+    onSignOutClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -100,6 +109,13 @@ fun IdiomBridgeScreen(
                     .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                // Signed-in User Profile Card
+                UserProfileCard(
+                    user = user,
+                    onSignOutClick = onSignOutClick,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
                 // Input Card (From Language Idiom)
                 InputIdiomCard(
                     fromLanguage = uiState.fromLanguage,
@@ -163,6 +179,92 @@ fun IdiomBridgeHeader(modifier: Modifier = Modifier) {
             fontWeight = FontWeight.Bold,
             color = TextPrimary
         )
+    }
+}
+
+/**
+ * Compact card displaying the authenticated user's Google profile photo, name, and Sign Out button.
+ */
+@Composable
+fun UserProfileCard(
+    user: AuthenticatedUser,
+    onSignOutClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = InputCardBackground),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (!user.photoUrl.isNullOrBlank()) {
+                AsyncImage(
+                    model = user.photoUrl,
+                    contentDescription = "${user.displayName} profile photo",
+                    contentScale = ContentScale.Crop,
+                    placeholder = painterResource(id = R.drawable.ic_person),
+                    error = painterResource(id = R.drawable.ic_person),
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(HeaderIconBackground)
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(HeaderIconBackground),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_person),
+                        contentDescription = "${user.displayName} profile photo",
+                        tint = HeaderIconTint,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Text(
+                text = user.displayName,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = TextPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            OutlinedButton(
+                onClick = onSignOutClick,
+                shape = RoundedCornerShape(50),
+                border = BorderStroke(1.dp, ButtonOutlineBorder),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = Color.White,
+                    contentColor = TextPrimary
+                ),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+                modifier = Modifier.height(36.dp)
+            ) {
+                Text(
+                    text = "Sign Out",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = TextPrimary
+                )
+            }
+        }
     }
 }
 

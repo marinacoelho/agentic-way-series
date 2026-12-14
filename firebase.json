@@ -1,1 +1,9 @@
-{}
+{
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Idiom Bridge"
+      }
+    }
+  }
+}
