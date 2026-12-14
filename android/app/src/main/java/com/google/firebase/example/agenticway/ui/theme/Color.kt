@@ -23,3 +23,5 @@ val TranslateButtonContent = Color(0xFFFFFFFF)
 
 val EmptyStateCircleBackground = Color(0xFFDCEDF9)
 val EmptyStateIconTint = Color(0xFF688A9E)
+
+val ButtonOutlineBorder = Color(0xFFDADCE0)
